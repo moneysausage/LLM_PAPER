@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+python-multipart
+python-docx
+openai
+pydantic-settings
+jinja2

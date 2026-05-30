@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}审查结果 - {{ record.filename }}{% endblock %}
+
+{% block content %}
+<section>
+  <nav>
+    <a href="/">← 返回上传</a>
+  </nav>
+  <h2>审查结果：{{ record.filename }}</h2>
+  <p>状态：<strong>{{ status_label }}</strong></p>
+
+  {% if record.error %}
+  <article class="alert">{{ record.error }}</article>
+  {% endif %}
+
+  {% if record.status.value == 'completed' %}
+  <h3>检出问题（{{ record.issues|length }}）</h3>
+  {% if record.issues %}
+  <div class="issue-list">
+    {% for issue in record.issues %}
+    <article class="issue-card severity-{{ issue.severity.value }}">
+      <header>
+        <strong>{{ issue.rule_name }}</strong>
+        <span class="badge">{{ issue.severity.value }}</span>
+      </header>
+      <p>{{ issue.message }}</p>
+      {% if issue.suggested_fix %}
+      <p><small>规则建议：{{ issue.suggested_fix }}</small></p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>未检测到格式问题。</p>
+  {% endif %}
+
+  <h3>修改建议（{{ record.suggestions|length }}）</h3>
+  {% if record.suggestions %}
+  <div class="suggestion-list">
+    {% for suggestion in record.suggestions %}
+    <article class="suggestion-card">
+      <header>
+        <strong>建议 {{ suggestion.id }}</strong>
+        {% set decision = record.decisions.get(suggestion.id) %}
+        {% if decision %}
+        <span class="badge decision-{{ decision }}">{{ '已接受' if decision == 'accepted' else '已拒绝' }}</span>
+        {% endif %}
+      </header>
+      <p><strong>说明：</strong>{{ suggestion.explanation }}</p>
+      <p><strong>建议修改为：</strong>{{ suggestion.suggested_change }}</p>
+      <p><small>置信度：{{ '%.0f'|format(suggestion.confidence * 100) }}%</small></p>
+      <div class="actions">
+        <form action="/review/{{ record.id }}/decide" method="post">
+          <input type="hidden" name="suggestion_id" value="{{ suggestion.id }}">
+          <input type="hidden" name="decision" value="accepted">
+          <button type="submit" class="secondary">接受</button>
+        </form>
+        <form action="/review/{{ record.id }}/decide" method="post">
+          <input type="hidden" name="suggestion_id" value="{{ suggestion.id }}">
+          <input type="hidden" name="decision" value="rejected">
+          <button type="submit" class="contrast outline">拒绝</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="apply-section">
+    <form action="/review/{{ record.id }}/apply" method="post">
+      <button type="submit">应用已接受的修改</button>
+    </form>
+    {% if record.output_path %}
+    <a href="/review/{{ record.id }}/download" role="button">下载修改后的文档</a>
+    {% endif %}
+  </div>
+  {% else %}
+  <p>暂无修改建议。</p>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

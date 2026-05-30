@@ -1,0 +1,73 @@
+.subtitle {
+  color: var(--pico-muted-color);
+  margin-top: -0.5rem;
+}
+
+.alert {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 1rem;
+}
+
+.issue-list,
+.suggestion-list {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.issue-card,
+.suggestion-card {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+.severity-error {
+  border-left: 4px solid #dc3545;
+}
+
+.severity-warning {
+  border-left: 4px solid #ffc107;
+}
+
+.severity-info {
+  border-left: 4px solid #0dcaf0;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--pico-muted-border-color);
+}
+
+.decision-accepted {
+  background: #d1e7dd;
+}
+
+.decision-rejected {
+  background: #f8d7da;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.actions form {
+  margin: 0;
+}
+
+.apply-section {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+.apply-section form {
+  margin: 0;
+}

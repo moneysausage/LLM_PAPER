@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}上传论文 - 格式审查{% endblock %}
+
+{% block content %}
+<section>
+  <h2>上传论文</h2>
+  {% if error %}
+  <article class="alert">{{ error }}</article>
+  {% endif %}
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <label for="file">选择 .docx 文件</label>
+    <input type="file" id="file" name="file" accept=".docx" required>
+    <button type="submit">开始审查</button>
+  </form>
+  <p><small>
+    {% if llm_enabled %}
+    已配置 LLM，将生成 AI 增强建议。
+    {% else %}
+    未配置 LLM API Key，将使用规则引擎的本地 fallback 建议（可在 .env 中配置 LLM_API_KEY）。
+    {% endif %}
+  </small></p>
+</section>
+{% endblock %}
